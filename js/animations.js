@@ -1,7 +1,8 @@
 export function initAnimations() {
     // Ensure GSAP and ScrollTrigger are loaded
     if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
-        console.warn('GSAP or ScrollTrigger not loaded yet.');
+        console.warn('GSAP or ScrollTrigger not loaded; skipping animations.');
+        revealIntro();
         return;
     }
 
@@ -10,11 +11,16 @@ export function initAnimations() {
     // Respect reduced motion — disable all GSAP animations
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) {
-        gsap.globalTimeline.timeScale(1000); // effectively skip all animations
+        revealIntro();
         // Still set up active nav tracking (no motion involved)
         setupActiveNav();
         return;
     }
+
+    // Lift the CSS pre-hide (html.js-anim) before building the tweens: gsap.from()
+    // animates *to* the current computed style, so it must read the visible state.
+    // from() renders its start values immediately, so nothing flashes in between.
+    revealIntro();
 
     // Initial load animations (Hero section)
     const tl = gsap.timeline();
@@ -24,7 +30,10 @@ export function initAnimations() {
             y: -50,
             opacity: 0,
             duration: 1,
-            ease: 'power3.out'
+            ease: 'power3.out',
+            // A leftover transform would make the header the containing block
+            // for the fixed-position mobile drawer
+            clearProps: 'transform'
         });
     }
 
@@ -209,6 +218,11 @@ export function initAnimations() {
     setupActiveNav();
 }
 
+/** Lifts the pre-animation hide applied by the inline script in <head>. */
+function revealIntro() {
+    document.documentElement.classList.remove('js-anim');
+}
+
 /**
  * Highlights the active nav link based on scroll position.
  * Uses GSAP ScrollTrigger for efficient intersection detection.
@@ -217,11 +231,14 @@ function setupActiveNav() {
     const navLinks = document.querySelectorAll('nav ul li a');
     const sections = document.querySelectorAll('section[id]');
 
-    sections.forEach(section => {
+    sections.forEach((section, index) => {
+        const isLast = index === sections.length - 1;
         ScrollTrigger.create({
             trigger: section,
             start: 'top center',
-            end: 'bottom center',
+            // The last section is short, so its bottom may never pass the centre
+            // line; keep it active through to the end of the page.
+            end: isLast ? 'max' : 'bottom center',
             onEnter: () => setActiveLink(section.id),
             onEnterBack: () => setActiveLink(section.id),
         });
