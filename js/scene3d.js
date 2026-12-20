@@ -8,7 +8,8 @@ export function createScene() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     // --- Performance Configuration ---
-    const isMobile = window.innerWidth < 768;
+    const isMobile = window.innerWidth <= 768;
+    const maxPixelRatio = isMobile ? 1.5 : 2;
     const rackRows = isMobile ? 2 : 4;
     const racksPerRow = isMobile ? 6 : 10;
     const serversPerRack = 15;
@@ -21,13 +22,23 @@ export function createScene() {
     const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
     camera.position.set(0, 5, 40);
 
-    const renderer = new THREE.WebGLRenderer({ 
-        alpha: true, 
-        antialias: !isMobile, // Disable antialias on mobile for performance
-        powerPreference: 'high-performance'
-    });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    let renderer;
+    try {
+        renderer = new THREE.WebGLRenderer({
+            alpha: true,
+            antialias: !isMobile, // Disable antialias on mobile for performance
+            powerPreference: isMobile ? 'low-power' : 'default'
+        });
+    } catch (err) {
+        // WebGL unavailable (blocked, old hardware, headless) — the page works without it
+        console.warn('WebGL unavailable; 3D background disabled.', err);
+        return;
+    }
+    let viewportWidth = window.innerWidth;
+    let viewportHeight = window.innerHeight;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, maxPixelRatio));
+    renderer.setSize(viewportWidth, viewportHeight);
+    renderer.domElement.setAttribute('aria-hidden', 'true');
     canvasContainer.appendChild(renderer.domElement);
 
     // --- Geometries & Materials ---
@@ -141,16 +152,11 @@ export function createScene() {
     // --- Interaction & Parallax ---
     let mouseX = 0, mouseY = 0;
     let targetX = 0, targetY = 0;
-    let scrollY = 0;
 
     document.addEventListener('mousemove', (e) => {
         mouseX = (e.clientX - window.innerWidth / 2) / 1000;
         mouseY = (e.clientY - window.innerHeight / 2) / 1000;
-    });
-
-    window.addEventListener('scroll', () => {
-        scrollY = window.scrollY / 500;
-    });
+    }, { passive: true });
 
     // --- Background Points (Dust/Data) ---
     const pointsGeom = new THREE.BufferGeometry();
@@ -179,32 +185,47 @@ export function createScene() {
     }
 
     window.addEventListener('resize', () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+        // Mobile browsers fire resize whenever the URL bar shows/hides; ignore those
+        // small height-only changes instead of reallocating the canvas mid-scroll.
+        if (width === viewportWidth && Math.abs(height - viewportHeight) < 120) return;
+        viewportWidth = width;
+        viewportHeight = height;
+        camera.aspect = width / height;
         camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, maxPixelRatio));
+        renderer.setSize(width, height);
     });
 
     // --- Animation Loop ---
     const clock = new THREE.Clock();
     const tempColor = new THREE.Color();
+    let lastLedUpdate = -1;
 
     function animate() {
         requestAnimationFrame(animate);
+        if (document.hidden) return;
         const elapsed = clock.getElapsedTime();
 
-        // Animate LEDs - Updating instance colors is very fast
-        ledData.forEach(led => {
-            const blink = Math.sin(elapsed * led.freq + led.phase) * 0.5 + 0.5;
-            if (blink > 0.8) {
-                tempColor.copy(led.baseColor).multiplyScalar(1.5);
-            } else if (blink < 0.2) {
-                tempColor.setHex(0x111111);
-            } else {
-                tempColor.copy(led.baseColor).multiplyScalar(0.5);
-            }
-            ledInstances.setColorAt(led.idx, tempColor);
-        });
-        ledInstances.instanceColor.needsUpdate = true;
+        // Animate LEDs — each LED only has three discrete states, so ~12 updates
+        // per second looks identical to per-frame and avoids re-uploading the
+        // colour buffer 60 times a second.
+        if (elapsed - lastLedUpdate > 0.08) {
+            lastLedUpdate = elapsed;
+            ledData.forEach(led => {
+                const blink = Math.sin(elapsed * led.freq + led.phase) * 0.5 + 0.5;
+                if (blink > 0.8) {
+                    tempColor.copy(led.baseColor).multiplyScalar(1.5);
+                } else if (blink < 0.2) {
+                    tempColor.setHex(0x111111);
+                } else {
+                    tempColor.copy(led.baseColor).multiplyScalar(0.5);
+                }
+                ledInstances.setColorAt(led.idx, tempColor);
+            });
+            ledInstances.instanceColor.needsUpdate = true;
+        }
 
         // Background rotation
         points.rotation.y = elapsed * 0.05;

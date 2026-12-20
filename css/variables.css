@@ -7,6 +7,9 @@
   --text-muted: #94a3b8;
   --accent-primary: #8b5cf6;
   --accent-secondary: #3b82f6;
+  /* Darker accent pair for filled backgrounds carrying white text (WCAG AA) */
+  --accent-primary-strong: #7c3aed;
+  --accent-secondary-strong: #2563eb;
   --card-bg: rgba(255, 255, 255, 0.05);
   --card-border: rgba(255, 255, 255, 0.1);
 

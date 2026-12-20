@@ -2,8 +2,8 @@
 <html lang="en">
 
 <head>
-	<title>Tamim Rahman | Systems Design Engineer</title>
 	<meta charset="utf-8" />
+	<title>Tamim Rahman | Systems Design Engineer</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 	<meta name="description" content="Portfolio of Tamim Rahman, a Systems Design Engineer specializing in full-stack web development, Python automation, DevOps, and embedded systems.">
 	<meta name="theme-color" content="#0d0f12" />
@@ -12,15 +12,34 @@
 	<meta property="og:description" content="I build at the intersection of hardware and software. Systems Design Engineer at AMD." />
 	<meta property="og:image" content="https://tamimrahman.dev/images/og-image.png" />
 	<meta property="og:url" content="https://tamimrahman.dev" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content="Tamim Rahman — Systems Design Engineer at AMD" />
 	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content="Tamim Rahman" />
 	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="Tamim Rahman | Systems Design Engineer" />
+	<meta name="twitter:description" content="I build at the intersection of hardware and software. Systems Design Engineer at AMD." />
+	<meta name="twitter:image" content="https://tamimrahman.dev/images/og-image.png" />
 
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 	<link rel="preconnect" href="https://cdnjs.cloudflare.com" />
 
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" />
+	<link rel="stylesheet" href="css/variables.css" />
 	<link rel="stylesheet" href="css/main.css" />
 	<link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+	<link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+
+	<!-- Hide intro elements only while JS is about to animate them in; always revealed after 3s as a fallback -->
+	<script>
+		(function (d) {
+			if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+			d.classList.add('js-anim');
+			setTimeout(function () { d.classList.remove('js-anim'); }, 3000);
+		})(document.documentElement);
+	</script>
 	<link rel="canonical" href="https://tamimrahman.dev/">
 
 	<!-- Structured Data — Person Schema -->
@@ -57,7 +76,7 @@
 
 	<!-- Header -->
     <header>
-        <a href="index.html" class="logo" aria-label="Home">TR.</a>
+        <a href="/" class="logo" aria-label="Tamim Rahman — home">TR.</a>
         <nav>
             <ul id="primary-navigation">
                 <li><a href="#about">About</a></li>
@@ -68,7 +87,7 @@
                 <li><a href="#contact">Connect</a></li>
             </ul>
         </nav>
-        <button class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="primary-navigation">
+        <button type="button" class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-navigation">
             <span></span>
             <span></span>
             <span></span>
@@ -95,7 +114,7 @@
             <div class="glass-card">
                 <div class="about-layout">
                     <div class="about-photo">
-                        <img src="images/avatar.jpg" alt="Tamim Rahman" class="headshot" />
+                        <img src="images/avatar-400.jpg" alt="Tamim Rahman" class="headshot" width="400" height="400" decoding="async" />
                     </div>
                     <div class="about-text">
                         <p>I build at the intersection of hardware and software — where most engineers only see one side. With a Computer Engineering foundation and hands-on experience architecting GPU validation infrastructure at AMD, I design systems that bridge silicon and code.</p>
@@ -157,8 +176,8 @@
             <h2 class="section-title">Experience</h2>
             <div class="experience-list">
                 <div class="glass-card experience-item">
-                    <h4>Systems Design Engineer 2</h4>
-                    <span class="date">2024 — Present</span>
+                    <h3>Systems Design Engineer 2</h3>
+                    <span class="date">2024 – Present</span>
                     <p><strong>Advanced Micro Devices (AMD)</strong></p>
                     <ul>
                         <li>Architect automation frameworks that reduced GPU validation cycle time across data center product lines</li>
@@ -168,8 +187,17 @@
                 </div>
                 
                 <div class="glass-card experience-item">
-                    <h4>Validation Engineer (Intern)</h4>
-                    <span class="date">May 2022 - August 2023</span>
+                    <h3>Software Developer</h3>
+                    <span class="date">Apr 2021 – Dec 2023</span>
+                    <p><strong>Helium Aero (Startup)</strong></p>
+                    <ul>
+                        <li>Developed an accurate simulation of the MVP and designed communication protocols using C++ and Python.</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card experience-item">
+                    <h3>Validation Engineer (Intern)</h3>
+                    <span class="date">May 2022 – Aug 2023</span>
                     <p><strong>Advanced Micro Devices (AMD)</strong></p>
                     <ul>
                         <li>Led the development of automation scripts for the DCGPU virtualization validation team.</li>
@@ -179,50 +207,41 @@
                 </div>
 
                 <div class="glass-card experience-item">
-                    <h4>Research Assistant - Developer Intern</h4>
-                    <span class="date">September 2020 - August 2021</span>
+                    <h3>Research Assistant – Developer Intern</h3>
+                    <span class="date">Sep 2020 – Aug 2021</span>
                     <p><strong>Cybersecurity Research Lab (CRL)</strong></p>
                     <ul>
-                        <li>Developed a web interface using ReactJS and ExpressJS.</li>
+                        <li>Developed a web interface using React and Express.js.</li>
                         <li>Built an intuitive visual editor for blockchain workflows and implemented CI/CD pipelines.</li>
                     </ul>
                 </div>
 
                 <div class="glass-card experience-item">
-                    <h4>Research Assistant - Embedded Cryptography</h4>
-                    <span class="date">May 2020 - August 2020</span>
+                    <h3>Research Assistant – Embedded Cryptography</h3>
+                    <span class="date">May 2020 – Aug 2020</span>
                     <p><strong>Toronto Metropolitan University</strong></p>
                     <ul>
                         <li>Developed an implementation of post-quantum cryptography (SIKE) using Rust.</li>
                     </ul>
                 </div>
 
-                <div class="glass-card experience-item">
-                    <h4>Software Developer</h4>
-                    <span class="date">Apr 2021 — Dec 2023</span>
-                    <p><strong>Helium Aero (Startup)</strong></p>
-                    <ul>
-                        <li>Developed an accurate simulation of the MVP and designed communication protocols using C++ and Python.</li>
-                    </ul>
-                </div>
-
-                <h3 class="experience-subheading">Leadership & Extracurricular</h3>
+                <h3 class="experience-subheading">Leadership &amp; Extracurricular</h3>
 
                 <div class="glass-card experience-item">
                     <h4>Lead Developer (Executive)</h4>
-                    <span class="date">Sep 2020 — Apr 2024</span>
+                    <span class="date">Sep 2020 – Apr 2024</span>
                     <p><strong>Ryerson ECE Student Society</strong></p>
                     <ul>
-                        <li>Developed a custom discord bot to authenticate and automate user roles for online events.</li>
+                        <li>Developed a custom Discord bot to authenticate and automate user roles for online events.</li>
                     </ul>
                 </div>
 
                 <div class="glass-card experience-item">
                     <h4>Controls Developer</h4>
-                    <span class="date">Sep 2019 - Aug 2020</span>
+                    <span class="date">Sep 2019 – Aug 2020</span>
                     <p><strong>Ryerson Rams Robotics (R3)</strong></p>
                     <ul>
-                        <li>Developed a python heat map to visualize radiation data and an app to simulate incoming radiation data.</li>
+                        <li>Developed a Python heat map to visualize radiation data and an app to simulate incoming radiation data.</li>
                     </ul>
                 </div>
             </div>
@@ -235,10 +254,10 @@
                 <div class="glass-card project-card">
                     <a href="https://github.com/t32rahman/CVDelivery" target="_blank" rel="noopener noreferrer">
                         <div class="project-img-wrapper">
-                            <img src="images/CVDelivery.gif" alt="CVDelivery" loading="lazy" />
+                            <video class="project-media" src="images/CVDelivery.mp4" poster="images/CVDelivery-poster.jpg" width="470" height="260" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
                         </div>
-                        <h4>Contactless Delivery</h4>
-                        <p>Python app using openCV and Google Vision API for delivery notifications.</p>
+                        <h3>Contactless Delivery</h3>
+                        <p>Python app using OpenCV and Google Vision API for delivery notifications.</p>
                         <div class="skill-tags">
                             <span class="skill-tag">Python</span>
                             <span class="skill-tag">OpenCV</span>
@@ -250,9 +269,9 @@
                 <div class="glass-card project-card">
                     <a href="https://github.com/t32rahman/pokedex" target="_blank" rel="noopener noreferrer">
                         <div class="project-img-wrapper">
-                            <img src="images/pokedex.gif" alt="Pokedex" loading="lazy" />
+                            <video class="project-media" src="images/pokedex.mp4" poster="images/pokedex-poster.jpg" width="480" height="270" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
                         </div>
-                        <h4>Android Pokédex</h4>
+                        <h3>Android Pokédex</h3>
                         <p>Java Android app to search Pokémon data.</p>
                         <div class="skill-tags">
                             <span class="skill-tag">Java</span>
@@ -265,9 +284,9 @@
                 <div class="glass-card project-card">
                     <a href="https://github.com/t32rahman/IoT-Covid-Tracking" target="_blank" rel="noopener noreferrer">
                         <div class="project-img-wrapper">
-                            <img src="images/ICUE-covid-phone-tracker.gif" alt="IoT Tracker" loading="lazy" />
+                            <video class="project-media" src="images/ICUE-covid-phone-tracker.mp4" poster="images/ICUE-covid-phone-tracker-poster.jpg" width="600" height="338" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
                         </div>
-                        <h4>IoT Covid-19 Tracker</h4>
+                        <h3>IoT Covid-19 Tracker</h3>
                         <p>Flask web server and MongoDB system for tracking building entry/exit via RFID.</p>
                         <div class="skill-tags">
                             <span class="skill-tag">Python</span>
@@ -281,9 +300,9 @@
                 <div class="glass-card project-card">
                     <a href="https://github.com/t32rahman/VidQuiz" target="_blank" rel="noopener noreferrer">
                         <div class="project-img-wrapper">
-                            <img src="images/demo_vid2go.gif" alt="Vid2Go" loading="lazy" />
+                            <video class="project-media" src="images/demo_vid2go.mp4" poster="images/demo_vid2go-poster.jpg" width="480" height="300" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
                         </div>
-                        <h4>Vid2Go Extension</h4>
+                        <h3>Vid2Go Extension</h3>
                         <p>Chrome Extension parsing YouTube captions for relevant timestamps.</p>
                         <div class="skill-tags">
                             <span class="skill-tag">JavaScript</span>
@@ -316,7 +335,6 @@
             <h2 class="section-title">Let's Connect</h2>
             <div class="glass-card">
                 <p>Open to interesting conversations about systems engineering, GPU computing, and the hardware-software boundary.</p>
-                <br/>
                 <ul class="contact-links">
                     <li><a href="https://www.linkedin.com/in/tmrahman/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
                     <li><a href="https://github.com/t32rahman" target="_blank" rel="noopener noreferrer">GitHub</a></li>
@@ -331,15 +349,15 @@
     <footer class="glass-footer">
         <div class="footer-content">
             <div class="footer-brand">
-                <h3>TR.</h3>
+                <p class="footer-logo">TR.</p>
                 <p>Bridging silicon and code.</p>
             </div>
             <div class="footer-socials">
-                <a href="https://www.linkedin.com/in/tmrahman/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <a href="https://www.linkedin.com/in/tmrahman/" target="_blank" rel="noopener noreferrer">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
                     LinkedIn
                 </a>
-                <a href="https://github.com/t32rahman" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <a href="https://github.com/t32rahman" target="_blank" rel="noopener noreferrer">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
                     GitHub
                 </a>
@@ -369,18 +387,18 @@
     <script type="module" src="./js/main.js"></script>
 
     <!-- Email Modal -->
-    <div id="email-modal" class="modal-overlay" aria-hidden="true">
-        <div class="modal-content glass-card">
-            <button class="modal-close" aria-label="Close modal">&times;</button>
-            <h3>Get in Touch</h3>
+    <div id="email-modal" class="modal-overlay" inert>
+        <div class="modal-content glass-card" role="dialog" aria-modal="true" aria-labelledby="email-modal-title">
+            <button type="button" class="modal-close" aria-label="Close dialog">&times;</button>
+            <h3 id="email-modal-title">Get in Touch</h3>
             <p>You can reach me at:</p>
             <div class="email-display">
                 <span id="email-address">tamimr247@gmail.com</span>
-                <button id="copy-email" class="btn-copy" title="Copy to clipboard">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                <button type="button" id="copy-email" class="btn-copy" title="Copy to clipboard" aria-label="Copy email address">
+                    <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                 </button>
             </div>
-            <div id="copy-feedback" class="copy-feedback">Copied!</div>
+            <div id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></div>
             <div class="modal-actions">
                 <a href="mailto:tamimr247@gmail.com" class="btn">Open Mail App</a>
             </div>

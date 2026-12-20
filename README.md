@@ -1,7 +1,14 @@
 # Personal Website Portfolio: Tamim Rahman
 
-Hosted at: https://t32rahman.github.io/
-Alternate: https://tamimrahman.dev/
+Hosted at: https://tamimrahman.dev/ (GitHub Pages; https://t32rahman.github.io/ redirects there)
+
+## Structure
+
+- `index.html` — the single page
+- `css/` — `variables.css` (design tokens) and `main.css`
+- `js/` — `main.js` (menu, email modal, project videos), `animations.js` (GSAP scroll animations), `scene3d.js` (Three.js background, lazy-loaded)
+- `images/`, `files/` — media and the résumé PDF
+- `assets/` — leftovers from the previous template; not used by the current site
 
 ## Local Development
 
